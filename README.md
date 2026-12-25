@@ -4,97 +4,97 @@
 
 # flutter-admin-go
 
-**A full-stack matchmaking & dating app demo built with Go, React 19, and Flutter — featuring RBAC operations, photo moderation, and real-time WebSocket chat.**
+**基于 Go 后端、React 19 运营管理端与 Flutter 移动端的全栈婚恋配对应用示例，支持 RBAC 权限、照片审核与 WebSocket 实时聊天。**
 
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/flutter-admin-go?color=007aff&label=Release)](https://github.com/wangchaozhi/flutter-admin-go/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/flutter-admin-go?style=flat&color=f59e0b)](https://github.com/wangchaozhi/flutter-admin-go/stargazers)
 
-**English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
-[Download Latest](https://github.com/wangchaozhi/flutter-admin-go/releases/latest)
+[下载最新版](https://github.com/wangchaozhi/flutter-admin-go/releases/latest)
 
 </div>
 
 ---
 
-A full-stack matchmaking and dating application demo consisting of a Go backend, a React operations admin console, and a Flutter mobile app.
+一个全栈婚恋配对应用示例，包含 Go 后端、React 运营管理端和 Flutter 移动端。
 
-## Tech Stack
+## 技术栈
 
-| Layer | Technology |
-|-------|------------|
-| Backend | Go 1.26 · GORM · gorilla/websocket · go-redis · minio-go |
-| Database | PostgreSQL 16 · Redis 7.4 |
-| Object Storage | MinIO |
-| Admin Console | React 19 · TypeScript 6 · Vite 8 · lucide-react |
-| Mobile App | Flutter 3.10 · forui · web_socket_channel · http |
-| Infrastructure | Docker Compose |
+| 层次 | 技术 |
+|------|------|
+| 后端 | Go 1.26 · GORM · gorilla/websocket · go-redis · minio-go |
+| 数据库 | PostgreSQL 16 · Redis 7.4 |
+| 对象存储 | MinIO |
+| 管理端 | React 19 · TypeScript 6 · Vite 8 · lucide-react |
+| 移动端 | Flutter 3.10 · forui · web_socket_channel · http |
+| 基础设施 | Docker Compose |
 
-## Project Structure
+## 项目结构
 
 ```text
 .
-├── docker-compose.yml          # PostgreSQL + MinIO + Redis local dev environment
-├── backend/                    # Go backend module
-│   ├── cmd/server/main.go      # Server entry point
+├── docker-compose.yml          # PostgreSQL + MinIO + Redis 本地开发环境
+├── backend/                    # Go 后端模块
+│   ├── cmd/server/main.go      # 服务入口
 │   └── internal/
-│       ├── auth/               # Authentication (admin + mobile)
-│       ├── admin/              # Admin APIs (users / roles / menus / dating ops)
-│       ├── mobile/             # Mobile APIs (profile / recommendations / likes / matches / chat)
-│       ├── server/             # Route registration and CORS config
-│       ├── store/              # GORM connection, Redis, MinIO, SQL migrations
-│       └── common/             # Unified response format
-├── front/admin/                # React admin console
+│       ├── auth/               # 登录认证（管理端 + 移动端）
+│       ├── admin/              # 管理端接口（用户/角色/菜单/婚恋运营）
+│       ├── mobile/             # 移动端接口（资料/推荐/点赞/配对/聊天）
+│       ├── server/             # 路由注册与 CORS 配置
+│       ├── store/              # GORM 连接、Redis、MinIO、SQL 迁移
+│       └── common/             # 统一响应格式
+├── front/admin/                # React 管理端
 │   └── src/
-│       ├── features/           # Users / Roles / Menus / Dating operations modules
-│       └── components/         # Shared components
-└── front/mobile/               # Flutter mobile app (Xinyu Matchmaking)
+│       ├── features/           # 用户 / 角色 / 菜单 / 婚恋运营功能模块
+│       └── components/         # 共享组件
+└── front/mobile/               # Flutter 移动端（心遇婚恋）
     └── lib/
-        ├── core/               # API client
-        └── features/           # Login / Home (Discover · Chat · Profile)
+        ├── core/               # API 客户端
+        └── features/           # 登录 / 首页（推荐·聊天·我的）
 ```
 
-## Features
+## 功能概览
 
-### Admin Console
-- Login authentication with role-based button-level access control (RBAC)
-- Full CRUD management for users, roles, and menus
-- Matchmaking operations: photo moderation, match session inspection, message browsing, and app settings
-- Avatar upload (MinIO) and theme switching (`system` / `light` / `dark`)
+### 管理端
+- 登录认证，基于角色的按钮级权限控制（RBAC）
+- 用户、角色、菜单管理（CRUD）
+- 婚恋运营：照片审核、配对会话查看、消息浏览、应用设置
+- 头像上传（MinIO）、主题切换（system / light / dark）
 
-### Mobile App (Xinyu Matchmaking)
-- User registration and login
-- Profile editing (city, age, height, education, occupation, income, relationship intent)
-- Photo upload with moderation workflow
-- Recommendation cards (filterable by city, score, and verification) with Like / Pass actions
-- Match list with unread message counts
-- Real-time chat powered by WebSocket + Redis Pub/Sub
+### 移动端（心遇婚恋）
+- 用户注册与登录
+- 个人资料编辑（城市、年龄、身高、学历、职位、收入、婚恋意向）
+- 照片上传（支持审核流程）
+- 推荐卡片（支持城市/分数/认证过滤）、点赞 / Pass
+- 配对列表（含未读消息数）
+- 实时聊天（WebSocket + Redis Pub/Sub）
 
-## Prerequisites
+## 环境要求
 
 - Docker / Docker Compose
 - Go 1.26+
-- Node.js 18+ and npm
+- Node.js 18+ 与 npm
 - Flutter SDK 3.10+
 
-## Quick Start
+## 快速启动
 
-### 1. Start Infrastructure Services
+### 1. 启动基础服务
 
 ```bash
 docker compose up -d postgres minio redis
 ```
 
-Default connection details:
+默认连接信息：
 
-| Service | Address | Credentials |
-|---------|---------|-------------|
-| PostgreSQL | localhost:5432 · DB `flutter_admin_go` | `admin_go` / `admin_go_password` |
-| MinIO API | localhost:9000 | `admin_go` / `admin_go_password` |
-| MinIO Console | localhost:9001 | `admin_go` / `admin_go_password` |
+| 服务 | 地址 | 账号/密码 |
+|------|------|-----------|
+| PostgreSQL | localhost:5432 · 库名 flutter_admin_go | admin_go / admin_go_password |
+| MinIO API | localhost:9000 | admin_go / admin_go_password |
+| MinIO Console | localhost:9001 | admin_go / admin_go_password |
 | Redis | localhost:6379 | — |
 
-### 2. Start the Backend
+### 2. 启动后端
 
 ```bash
 cd backend
@@ -102,9 +102,9 @@ go mod download
 go run ./cmd/server
 ```
 
-The service runs on `http://localhost:8080` and automatically applies SQL migrations in `internal/store/migrations/` on first startup.
+服务运行在 `http://localhost:8080`，首次启动自动执行 `internal/store/migrations/` 下的 SQL 文件。
 
-Override defaults via environment variables:
+可通过环境变量覆盖默认配置：
 
 ```bash
 DATABASE_DSN="host=localhost port=5432 user=admin_go password=admin_go_password dbname=flutter_admin_go sslmode=disable TimeZone=Asia/Shanghai"
@@ -115,9 +115,9 @@ MINIO_USE_SSL=false
 MINIO_AVATAR_BUCKET=admin-avatars
 ```
 
-Health check: `GET /api/health`
+健康检查：`GET /api/health`
 
-### 3. Start the Admin Console
+### 3. 启动管理端
 
 ```bash
 cd front/admin
@@ -125,14 +125,14 @@ npm install
 npm run dev
 ```
 
-Default accounts:
+默认账号：
 
-| Username | Password | Role / Scope |
-|----------|----------|--------------|
-| `admin` | `admin` | All menu and button permissions |
-| `operator` | `123456` | Restricted permissions |
+| 账号 | 密码 | 说明 |
+|------|------|------|
+| admin | admin | 拥有全部菜单和按钮权限 |
+| operator | 123456 | 受限权限 |
 
-### 4. Start the Mobile App
+### 4. 启动移动端
 
 ```bash
 cd front/mobile
@@ -140,120 +140,120 @@ flutter pub get
 flutter run
 ```
 
-Default account:
+默认账号：
 
-| Phone / Username | Password |
-|------------------|----------|
-| `13800000000` | `123456` |
+| 账号 | 密码 |
+|------|------|
+| 13800000000 | 123456 |
 
-> On Android emulators, the backend host is automatically mapped to `10.0.2.2`.
+> Android 模拟器中访问后端会自动将地址替换为 `10.0.2.2`。
 
-## Backend APIs
+## 后端接口
 
-### Authentication
-
-```text
-POST /api/admin/login        Admin login
-POST /api/mobile/login       Mobile login
-POST /api/mobile/register    Mobile registration
-```
-
-### Admin (requires Authorization token)
+### 认证
 
 ```text
-GET  /api/admin/profile                     Get current user profile & permissions
-PUT  /api/admin/profile/theme               Update theme (system/light/dark)
-POST /api/admin/profile/avatar              Upload avatar
-GET  /api/admin/profile/assets/avatar       Get original avatar
-GET  /api/admin/profile/assets/thumbnail    Get avatar thumbnail
-
-GET    /api/admin/users          List users
-POST   /api/admin/users          Create user (requires user:create)
-PUT    /api/admin/users/{id}     Update user (requires user:edit)
-DELETE /api/admin/users/{id}     Delete user (requires user:delete)
-
-GET    /api/admin/roles          List roles
-POST   /api/admin/roles          Create role (requires role:create)
-PUT    /api/admin/roles/{id}     Update role (requires role:edit)
-DELETE /api/admin/roles/{id}     Delete role (requires role:delete)
-
-GET    /api/admin/menus          List menus
-POST   /api/admin/menus          Create menu (requires menu:create)
-PUT    /api/admin/menus/{id}     Update menu (requires menu:edit)
-DELETE /api/admin/menus/{id}     Delete menu (requires menu:delete)
-
-GET /api/admin/dating/users          List dating users
-GET /api/admin/dating/photos         List pending photos
-PUT /api/admin/dating/photos/{id}    Moderate photo (approved/rejected, requires dating:review)
-GET /api/admin/dating/matches        List match sessions
-GET /api/admin/dating/messages       List messages
-GET /api/admin/dating/settings       App settings
+POST /api/admin/login        管理端登录
+POST /api/mobile/login       移动端登录
+POST /api/mobile/register    移动端注册
 ```
 
-### Mobile (requires Authorization token)
+### 管理端（需 Authorization token）
 
 ```text
-GET  /api/mobile/profile              Get profile & photos
-PUT  /api/mobile/profile              Update profile
-POST /api/mobile/photos               Upload photo
+GET  /api/admin/profile                     获取当前用户资料及权限
+PUT  /api/admin/profile/theme               修改主题（system/light/dark）
+POST /api/admin/profile/avatar              上传头像
+GET  /api/admin/profile/assets/avatar       获取原始头像
+GET  /api/admin/profile/assets/thumbnail    获取缩略图
 
-GET  /api/mobile/recommendations      Recommended users (filters: city/minScore/verifiedOnly)
-GET  /api/mobile/likes                Liked users
-POST /api/mobile/likes                Like user
-GET  /api/mobile/passes               Passed users
-POST /api/mobile/passes               Pass user
+GET    /api/admin/users          用户列表
+POST   /api/admin/users          创建用户（需 user:create）
+PUT    /api/admin/users/{id}     编辑用户（需 user:edit）
+DELETE /api/admin/users/{id}     删除用户（需 user:delete）
 
-GET  /api/mobile/matches              Match list (with unread counts)
-GET  /api/mobile/chats/{matchId}      Chat history
-POST /api/mobile/chats/{matchId}      Send message
-WS   /api/mobile/ws/chats/{matchId}   Real-time WebSocket chat
+GET    /api/admin/roles          角色列表
+POST   /api/admin/roles          创建角色（需 role:create）
+PUT    /api/admin/roles/{id}     编辑角色（需 role:edit）
+DELETE /api/admin/roles/{id}     删除角色（需 role:delete）
+
+GET    /api/admin/menus          菜单列表
+POST   /api/admin/menus          创建菜单（需 menu:create）
+PUT    /api/admin/menus/{id}     编辑菜单（需 menu:edit）
+DELETE /api/admin/menus/{id}     删除菜单（需 menu:delete）
+
+GET /api/admin/dating/users          婚恋用户列表
+GET /api/admin/dating/photos         待审核照片
+PUT /api/admin/dating/photos/{id}    审核照片（approved/rejected，需 dating:review）
+GET /api/admin/dating/matches        配对会话列表
+GET /api/admin/dating/messages       消息列表
+GET /api/admin/dating/settings       应用设置
 ```
 
-Unified response format:
+### 移动端（需 Authorization token）
+
+```text
+GET  /api/mobile/profile              获取个人资料及照片
+PUT  /api/mobile/profile              更新资料
+POST /api/mobile/photos               上传照片
+
+GET  /api/mobile/recommendations      推荐用户（支持 city/minScore/verifiedOnly 过滤）
+GET  /api/mobile/likes                赞过的用户
+POST /api/mobile/likes                点赞
+GET  /api/mobile/passes               Pass 的用户
+POST /api/mobile/passes               Pass
+
+GET  /api/mobile/matches              配对列表（含未读消息数）
+GET  /api/mobile/chats/{matchId}      聊天历史
+POST /api/mobile/chats/{matchId}      发送消息
+WS   /api/mobile/ws/chats/{matchId}   WebSocket 实时聊天
+```
+
+统一响应格式：
 
 ```json
 { "code": 0, "msg": "ok", "data": {} }
 ```
 
-## Database Migrations
+## 数据库迁移
 
-Migration files live in `backend/internal/store/migrations/` and run automatically in order on startup, tracked in `schema_migrations`.
+迁移文件位于 `backend/internal/store/migrations/`，服务启动时自动按序执行，已执行版本记录在 `schema_migrations` 表中。
 
-| File | Description |
-|------|-------------|
-| `001_schema.sql` | Admin tables (`admin_users`/`roles`/`menus`) and base mobile tables |
-| `002_seed.sql` | Default users, roles, menus, and permissions |
-| `003_admin_user_profile.sql` | Extended `admin_users` columns (`theme`/`avatar_key`/`thumbnail_key`) |
-| `004_dating.sql` | Dating module tables (`profiles`/`photos`/`likes`/`matches`/`messages`) and seed data |
-| `005_fix_role_menu_ids.sql` | Fix `role` `menu_ids` data format |
-| `006_mobile_passes.sql` | `mobile_passes` table (Pass records) |
-| `007_mobile_default_account.sql` | Default mobile account with profile & photos |
-| `008_dating_reads_and_settings.sql` | Message read receipts and app settings tables |
+| 文件 | 内容 |
+|------|------|
+| 001_schema.sql | 管理端表（admin_users/roles/menus）和移动端基础表 |
+| 002_seed.sql | 默认用户、角色、菜单、权限数据 |
+| 003_admin_user_profile.sql | admin_users 扩展字段（theme/avatar_key/thumbnail_key） |
+| 004_dating.sql | 婚恋模块全部表（profiles/photos/likes/matches/messages）及测试数据 |
+| 005_fix_role_menu_ids.sql | 修复 role menu_ids 数据格式 |
+| 006_mobile_passes.sql | mobile_passes 表（Pass 记录） |
+| 007_mobile_default_account.sql | 默认移动端账号及资料/照片 |
+| 008_dating_reads_and_settings.sql | 消息已读表与应用设置表 |
 
-## Common Commands
+## 常用命令
 
 ```bash
-# Infrastructure
+# 基础服务
 docker compose up -d postgres minio redis
 docker compose logs -f postgres
 docker compose logs -f redis
 
-# Backend
+# 后端
 cd backend
 go run ./cmd/server
 go test ./...
 
-# Admin console
+# 管理端
 cd front/admin
 npm run dev
 npm run build
 
-# Mobile app
+# 移动端
 cd front/mobile
 flutter run
 flutter build apk
 ```
 
-## Collaboration
+## 协作说明
 
-Maintained by `wangchaozhi`, with Codex assisting as an AI programming collaborator on implementation, documentation, and troubleshooting.
+本项目由 wangchaozhi 维护，Codex 作为 AI 编程协作者参与代码实现、文档更新与问题排查。

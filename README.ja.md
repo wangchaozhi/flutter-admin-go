@@ -9,7 +9,7 @@
 [![Release](https://img.shields.io/github/v/release/wangchaozhi/flutter-admin-go?color=007aff&label=Release)](https://github.com/wangchaozhi/flutter-admin-go/releases)
 [![Stars](https://img.shields.io/github/stars/wangchaozhi/flutter-admin-go?style=flat&color=f59e0b)](https://github.com/wangchaozhi/flutter-admin-go/stargazers)
 
-[English](README.md) | [简体中文](README.zh-CN.md) | **日本語**
+[简体中文](README.md) | [English](README.en.md) | **日本語**
 
 [最新版をダウンロード](https://github.com/wangchaozhi/flutter-admin-go/releases/latest)
 
